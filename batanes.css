@@ -1,0 +1,374 @@
+html {
+    background-color: #f78fb8;
+}
+
+body {
+    background-image: linear-gradient(160deg, #ffe3ee, #ffb3d1 55%, #f78fb8);
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 0;
+}
+
+/* soft floating bubbles in the background */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    z-index: -1;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+body::before {
+    width: 320px;
+    height: 320px;
+    top: -80px;
+    left: -100px;
+}
+
+body::after {
+    width: 220px;
+    height: 220px;
+    bottom: -60px;
+    right: -60px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to   { transform: translateY(40px); }
+}
+
+/* ---------- HEADER ---------- */
+.tagline {
+    font-family: 'Pacifico', cursive;
+    color: #c2185b;
+    font-size: 1.6em;
+    margin: 30px 0 0;
+}
+
+h1 {
+    margin: 0 auto 10px;
+    color: white;
+    font-size: 4em;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: 0.5s;
+    text-shadow: 0 4px 12px rgba(194, 24, 91, 0.3);
+}
+
+h1:hover {
+    text-shadow: 0 1px 0 #f48fb1, 0 2px 0 #f48fb1,
+        0 3px 0 #f48fb1, 0 4px 0 #f48fb1,
+        0 5px 0 #f48fb1, 0 6px 0 #f48fb1,
+        0 7px 0 #f48fb1, 0 8px 0 #f48fb1,
+        0 20px 30px rgba(136, 14, 79, 0.4);
+}
+
+.subtitle {
+    color: #880e4f;
+    margin-bottom: 30px;
+}
+
+/* ---------- BUTTONS ---------- */
+input[type=button] {
+    background-color: rgba(216, 27, 96, 0.55);
+    border: 2px solid #ffffff;
+    color: white;
+    padding: 12px 18px;
+    margin: 5px 2px;
+    cursor: pointer;
+    border-radius: 30px;
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+}
+
+input[type=button]:hover {
+    background-color: white;
+    color: #c2185b;
+    text-shadow: none;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(194, 24, 91, 0.3);
+}
+
+/* ---------- ROUND PICTURES (like story highlights) ---------- */
+.stories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.story {
+    width: 120px;
+    cursor: pointer;
+}
+
+.story img {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    border: 4px solid white;
+    /* pink ring around the circle */
+    box-shadow: 0 0 0 4px #f48fb1;
+    transition: 0.3s;
+}
+
+.story p {
+    margin: 12px 0 0;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: #880e4f;
+}
+
+.story:hover img {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 0 0 4px #c2185b, 0 8px 18px rgba(194, 24, 91, 0.35);
+}
+
+/* selected circle gets a dark pink ring and bounces */
+.story.active img {
+    box-shadow: 0 0 0 5px #c2185b, 0 8px 18px rgba(194, 24, 91, 0.35);
+    animation: bounce 0.6s;
+}
+
+.story.active p {
+    color: #c2185b;
+    font-weight: 800;
+}
+
+@keyframes bounce {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* ---------- PHOTO (looks like a taped photo) ---------- */
+.map {
+    position: relative;
+    margin: 40px auto;
+    width: 900px;
+    max-width: 100%;
+    background: white;
+    padding: 12px 12px 40px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    transform: rotate(-1deg);
+    box-shadow: 0 15px 35px rgba(136, 14, 79, 0.25);
+    transition: transform 0.4s;
+}
+
+.map:hover {
+    transform: rotate(0deg);
+}
+
+/* tape on the corners */
+.tape {
+    position: absolute;
+    z-index: 1;
+    top: -14px;
+    width: 110px;
+    height: 30px;
+    background: rgba(248, 187, 208, 0.8);
+}
+
+.tape.left {
+    left: 30px;
+    transform: rotate(-8deg);
+}
+
+.tape.right {
+    right: 30px;
+    transform: rotate(8deg);
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    font-family: 'Pacifico', cursive;
+    color: #c2185b;
+    font-size: 1.1em;
+}
+
+/* scattered polaroids when the page opens */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 22px 28px;
+    min-height: 450px;
+    padding: 30px 10px;
+    box-sizing: border-box;
+    /* dotted pink board */
+    background-color: #fff3f7;
+    background-image: radial-gradient(#f8bbd0 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+}
+
+.polaroid {
+    width: 230px;
+    background-color: white;
+    padding: 8px 8px 0;
+    box-shadow: 0 6px 14px rgba(136, 14, 79, 0.2);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid p {
+    margin: 0;
+    padding: 6px 0 8px;
+    font-family: 'Pacifico', cursive;
+    font-size: 0.85em;
+    color: #c2185b;
+}
+
+/* each polaroid is tilted a different way */
+.polaroid:nth-child(1) { transform: rotate(-6deg); }
+.polaroid:nth-child(2) { transform: rotate(4deg) translateY(10px); }
+.polaroid:nth-child(3) { transform: rotate(-3deg); }
+.polaroid:nth-child(4) { transform: rotate(5deg); }
+.polaroid:nth-child(5) { transform: rotate(-4deg) translateY(-8px); }
+.polaroid:nth-child(6) { transform: rotate(3deg); }
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.08);
+    z-index: 2;
+    box-shadow: 0 12px 25px rgba(136, 14, 79, 0.35);
+}
+
+/* one big picture after clicking a spot */
+.big-photo {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    display: none;
+    animation: photoIn 0.5s;
+}
+
+@keyframes photoIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ---------- INFO (looks like a postcard) ---------- */
+.info {
+    position: relative;
+    background-color: white;
+    width: 900px;
+    max-width: 100%;
+    margin: 0 auto 30px;
+    padding: 30px;
+    border-radius: 14px;
+    box-sizing: border-box;
+    border: 3px dashed #f48fb1;
+    box-shadow: 0 10px 25px rgba(136, 14, 79, 0.15);
+}
+
+.info.fade {
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* stamp in the corner */
+.stamp {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 70px;
+    height: 80px;
+    border: 3px dotted #c2185b;
+    border-radius: 6px;
+    color: #c2185b;
+    font-size: 0.65em;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: rotate(6deg);
+}
+
+.stamp span {
+    font-size: 2.4em;
+}
+
+.info h2 {
+    color: #c2185b;
+    margin-top: 0;
+    font-size: 1.8em;
+}
+
+#placeTown {
+    color: #ad7f94;
+    font-style: italic;
+}
+
+#placeDesc {
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto 15px;
+}
+
+.info input[type=button] {
+    border-color: #c2185b;
+    color: #c2185b;
+    background-color: transparent;
+    text-shadow: none;
+}
+
+.info input[type=button]:hover {
+    background-color: #c2185b;
+    color: white;
+}
+
+footer {
+    color: #880e4f;
+    font-size: 0.85em;
+}
+
+/* ---------- SMALL SCREENS ---------- */
+@media (max-width: 800px) {
+    h1 {
+        font-size: 2.3em;
+    }
+    .stamp {
+        display: none;
+    }
+    .big-photo {
+        height: 300px;
+    }
+    .polaroid {
+        width: 150px;
+    }
+    .polaroid img {
+        height: 100px;
+    }
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Batanes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="batanes.css">
+</head>
+<body>
+
+    <p class="tagline">Home of the Ivatans</p>
+    <h1>EXPLORE BATANES</h1>
+    <p class="subtitle">Click a picture to visit a tourist spot.</p>
+
+    <!-- round clickable pictures for each tourist spot -->
+    <div class="stories">
+        <div class="story" onclick="showPlace(0)">
+            <img src="images/basco-lighthouse.jpg" alt="Basco Lighthouse" />
+            <p>Basco Lighthouse</p>
+        </div>
+        <div class="story" onclick="showPlace(1)">
+            <img src="images/vayang-rolling-hills.jpg" alt="Vayang Rolling Hills" />
+            <p>Vayang Rolling Hills</p>
+        </div>
+        <div class="story" onclick="showPlace(2)">
+            <img src="images/marlboro-country.jpg" alt="Marlboro Country" />
+            <p>Marlboro Country</p>
+        </div>
+        <div class="story" onclick="showPlace(3)">
+            <img src="images/house-of-dakay.jpg" alt="House of Dakay" />
+            <p>House of Dakay</p>
+        </div>
+        <div class="story" onclick="showPlace(4)">
+            <img src="images/honesty-coffee-shop.jpg" alt="Honesty Coffee Shop" />
+            <p>Honesty Coffee Shop</p>
+        </div>
+        <div class="story" onclick="showPlace(5)">
+            <img src="images/chavayan-village.jpg" alt="Chavayan Village" />
+            <p>Chavayan Village</p>
+        </div>
+    </div>
+
+    <!-- taped photo -->
+    <div class="map">
+        <span class="tape left"></span>
+        <span class="tape right"></span>
+
+        <!-- scattered polaroids of all the spots when the page opens -->
+        <div class="gallery" id="gallery">
+            <div class="polaroid" onclick="showPlace(0)">
+                <img src="images/basco-lighthouse.jpg" alt="Basco Lighthouse" />
+                <p>Basco Lighthouse</p>
+            </div>
+            <div class="polaroid" onclick="showPlace(1)">
+                <img src="images/vayang-rolling-hills.jpg" alt="Vayang Rolling Hills" />
+                <p>Vayang Rolling Hills</p>
+            </div>
+            <div class="polaroid" onclick="showPlace(2)">
+                <img src="images/marlboro-country.jpg" alt="Marlboro Country" />
+                <p>Marlboro Country</p>
+            </div>
+            <div class="polaroid" onclick="showPlace(3)">
+                <img src="images/house-of-dakay.jpg" alt="House of Dakay" />
+                <p>House of Dakay</p>
+            </div>
+            <div class="polaroid" onclick="showPlace(4)">
+                <img src="images/honesty-coffee-shop.jpg" alt="Honesty Coffee Shop" />
+                <p>Honesty Coffee Shop</p>
+            </div>
+            <div class="polaroid" onclick="showPlace(5)">
+                <img src="images/chavayan-village.jpg" alt="Chavayan Village" />
+                <p>Chavayan Village</p>
+            </div>
+        </div>
+
+        <!-- shows one spot when it is clicked -->
+        <img id="bigPhoto" class="big-photo" src="" alt="" />
+
+        <p class="photo-caption" id="caption">Batanes, Philippines</p>
+    </div>
+
+    <!-- information about the selected place -->
+    <div class="info" id="info">
+        <div class="stamp"><span>&#9829;</span>BATANES<br>PH</div>
+        <h2 id="placeName">Welcome to Batanes!</h2>
+        <p id="placeTown">Northernmost province of the Philippines</p>
+        <p id="placeDesc">Choose a tourist spot from the pictures above.</p>
+        <input type="button" value="BACK TO BATANES" onclick="showBatanes()" />
+    </div>
+
+    <script>
+        // list of tourist spots in Batanes
+        var places = [
+            {
+                name: "Basco Lighthouse",
+                town: "Naidi Hills, Basco",
+                image: "images/basco-lighthouse.jpg",
+                desc: "A stone lighthouse on top of Naidi Hills. From here you can see Basco town, the port and Mt. Iraya. It is a popular place to watch the sunset."
+            },
+            {
+                name: "Vayang Rolling Hills",
+                town: "Basco",
+                image: "images/vayang-rolling-hills.jpg",
+                desc: "Green rolling hills beside the sea where cows and carabaos graze. It is one of the most photographed views in Batanes."
+            },
+            {
+                name: "Marlboro Country",
+                town: "Racuh a Payaman, Mahatao",
+                image: "images/marlboro-country.jpg",
+                desc: "A wide pasture land used by the locals for their animals. It overlooks the Pacific Ocean and has a view of Mt. Iraya."
+            },
+            {
+                name: "House of Dakay",
+                town: "San Vicente, Ivana",
+                image: "images/house-of-dakay.jpg",
+                desc: "Built in 1887, it is known as the oldest surviving Ivatan stone house. Its thick walls and cogon roof protect it from strong typhoons."
+            },
+            {
+                name: "Honesty Coffee Shop",
+                town: "Ivana",
+                image: "images/honesty-coffee-shop.jpg",
+                desc: "A small store without a storekeeper. Customers write what they bought in a logbook and leave their payment in a box."
+            },
+            {
+                name: "Chavayan Village",
+                town: "Sabtang Island",
+                image: "images/chavayan-village.jpg",
+                desc: "An old village with traditional stone houses and cogon roofs. You can get here by riding a faluwa boat from Ivana port."
+            }
+        ];
+
+        // function that shows the picture and details of the selected place
+        function showPlace(number) {
+            var place = places[number];
+
+            document.getElementById("gallery").style.display = "none";
+            document.getElementById("bigPhoto").style.display = "block";
+            document.getElementById("bigPhoto").src = place.image;
+            document.getElementById("bigPhoto").alt = place.name;
+
+            document.getElementById("placeName").innerHTML = place.name;
+            document.getElementById("placeTown").innerHTML = place.town + ", Batanes";
+            document.getElementById("placeDesc").innerHTML = place.desc;
+            document.getElementById("caption").innerHTML = place.name;
+
+            highlight(number);
+        }
+
+        // function that goes back to all the pictures of Batanes
+        function showBatanes() {
+            document.getElementById("gallery").style.display = "flex";
+            document.getElementById("bigPhoto").style.display = "none";
+
+            document.getElementById("placeName").innerHTML = "Welcome to Batanes!";
+            document.getElementById("placeTown").innerHTML = "Northernmost province of the Philippines";
+            document.getElementById("placeDesc").innerHTML = "Choose a tourist spot from the pictures above.";
+            document.getElementById("caption").innerHTML = "Batanes, Philippines";
+
+            highlight(-1);
+        }
+
+        // function that highlights the clicked circle and replays the postcard animation
+        function highlight(number) {
+            var stories = document.getElementsByClassName("story");
+
+            for (var i = 0; i < stories.length; i++) {
+                stories[i].classList.remove("active");
+            }
+            if (number >= 0) {
+                stories[number].classList.add("active");
+            }
+
+            var info = document.getElementById("info");
+            info.classList.remove("fade");
+            void info.offsetWidth;
+            info.classList.add("fade");
+        }
+
+        // show all of Batanes when the page loads
+        window.onload = showBatanes;
+    </script>
+
+</body>
+</html>
